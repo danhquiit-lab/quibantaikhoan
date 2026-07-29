@@ -1,0 +1,6 @@
+{
+  "name": "Qui Danh Premium Account Manager",
+  "description": "Ứng dụng quản lý bán tài khoản số Qui Danh Premium - Theo dõi tài khoản, khách hàng, doanh thu, công nợ và VietQR miễn phí.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

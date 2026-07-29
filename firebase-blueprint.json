@@ -1,0 +1,82 @@
+{
+  "entities": {
+    "accounts": {
+      "title": "Digital Accounts",
+      "description": "Digital accounts inventory managed by the seller",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Owner user ID" },
+        "service": { "type": "string", "description": "Service name e.g. Netflix, Spotify, Canva" },
+        "category": { "type": "string", "description": "Category e.g. Entertainment, AI, Design" },
+        "email": { "type": "string", "description": "Account email or username" },
+        "password": { "type": "string", "description": "Account password" },
+        "code2fa": { "type": "string", "description": "2FA secret key or code" },
+        "costPrice": { "type": "number", "description": "Cost price in VND" },
+        "sellingPrice": { "type": "number", "description": "Selling price in VND" },
+        "purchaseDate": { "type": "string", "description": "Purchase date YYYY-MM-DD" },
+        "expiryDate": { "type": "string", "description": "Expiry date YYYY-MM-DD" },
+        "customerId": { "type": "string", "description": "Linked customer ID" },
+        "customerName": { "type": "string", "description": "Linked customer name" },
+        "notes": { "type": "string", "description": "Internal notes" },
+        "status": { "type": "string", "description": "Status: active, expiring, expired" },
+        "createdAt": { "type": "string" },
+        "updatedAt": { "type": "string" }
+      },
+      "required": ["userId", "service", "email", "costPrice", "sellingPrice", "expiryDate"]
+    },
+    "customers": {
+      "title": "Customers",
+      "description": "Customer list and debt summary",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Owner user ID" },
+        "name": { "type": "string", "description": "Customer full name" },
+        "phone": { "type": "string", "description": "Phone number" },
+        "email": { "type": "string", "description": "Customer email" },
+        "socialLink": { "type": "string", "description": "Zalo / Facebook link or contact" },
+        "notes": { "type": "string", "description": "Notes" },
+        "createdAt": { "type": "string" },
+        "updatedAt": { "type": "string" }
+      },
+      "required": ["userId", "name"]
+    },
+    "transactions": {
+      "title": "Sales Transactions",
+      "description": "Revenue and debt transactions",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Owner user ID" },
+        "accountId": { "type": "string", "description": "Account ID" },
+        "accountService": { "type": "string", "description": "Service name" },
+        "accountEmail": { "type": "string", "description": "Account email" },
+        "customerId": { "type": "string", "description": "Customer ID" },
+        "customerName": { "type": "string", "description": "Customer name" },
+        "costPrice": { "type": "number", "description": "Cost price" },
+        "sellingPrice": { "type": "number", "description": "Selling price" },
+        "profit": { "type": "number", "description": "Profit = selling - cost" },
+        "paymentStatus": { "type": "string", "description": "PAID, PARTIAL, UNPAID" },
+        "amountPaid": { "type": "number", "description": "Amount actually paid" },
+        "amountDebt": { "type": "number", "description": "Remaining debt amount" },
+        "date": { "type": "string", "description": "Transaction date YYYY-MM-DD" },
+        "notes": { "type": "string", "description": "Notes" },
+        "createdAt": { "type": "string" }
+      },
+      "required": ["userId", "sellingPrice", "costPrice", "paymentStatus", "date"]
+    },
+    "settings": {
+      "title": "User System Settings",
+      "description": "VietQR and bank account configuration per user",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Owner user ID" },
+        "bankId": { "type": "string", "description": "Bank BIN/Short name e.g. MB, VCB, TCB" },
+        "bankName": { "type": "string", "description": "Bank display name" },
+        "accountNo": { "type": "string", "description": "Bank account number" },
+        "accountName": { "type": "string", "description": "Bank account owner name" },
+        "template": { "type": "string", "description": "VietQR template e.g. compact2, qr_only, print" },
+        "updatedAt": { "type": "string" }
+      },
+      "required": ["userId"]
+    }
+  }
+}
